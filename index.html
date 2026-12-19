@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#127fb8"><meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'none'; script-src 'sha256-AcjECpK6yt7EuxJX78gkvfb8c6MkidBVu1r5rqm/qBs=' 'sha256-3SxmflUVEIUuGYneQEZZhoKzT2l6GIZk58zilAZDqN0='; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data: https://music.163.com https://*.music.126.net https://*.music.163.com https://*.music.127.net; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'none'; script-src 'sha256-RJrfyOTVsIUNfCgVTHWfZQQASFq2O38f1mHqJiim9LA=' 'sha256-3SxmflUVEIUuGYneQEZZhoKzT2l6GIZk58zilAZDqN0='; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data: https://music.163.com https://*.music.126.net https://*.music.163.com https://*.music.127.net; form-action 'none'; base-uri 'none'">
 <title>那场没来得及的旅行</title><link rel="icon" href="data:,">
 <style id="landing">
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,"PingFang SC",sans-serif;color:#fff;background:#168dbd}
@@ -48,22 +48,40 @@ const read=buf=>JSON.parse(new TextDecoder().decode(buf));
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 const cacheName='voyage-art:'+new URL('./',location.href).href;
 const cache=window.caches?caches.open(cacheName).catch(()=>null):Promise.resolve(null);
-const sources={"page":"p-b553e36a92e12bf09c276990.bin","pageZip":"p-2e37636b17b232772eec2d01.bin"};
+const sources={"page":"p-060e9f3ced59e3ee9448c120.bin","pageZip":"p-06db94814d66df7bf209b95c.bin"};
 const packed=typeof DecompressionStream==='function'?'pageZip':'page';
+// A slow but active transfer should not restart from byte zero.
+async function download(url,priority,fresh,idle,progress){
+ const ctrl=new AbortController();
+ let timer;
+ function arm(){clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),idle)}
+ try{
+  arm();
+  const res=await fetch(url,{priority,redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal,cache:fresh?'reload':'default'});
+  if(!res.ok)throw Error();
+  if(!res.body?.getReader)return new Uint8Array(await res.arrayBuffer());
+  const reader=res.body.getReader(),parts=[];
+  let size=0;
+  for(;;){
+   const {done,value}=await reader.read();
+   if(done)break;
+   arm();size+=value.byteLength;parts.push(value);progress?.(size)
+  }
+  const data=new Uint8Array(size);
+  let offset=0;
+  for(const part of parts){data.set(part,offset);offset+=part.byteLength}
+  return data
+ }finally{clearTimeout(timer)}
+}
 async function book(id,fresh=false){
  const url=new URL(sources[id],location.href).href,store=await cache;
  if(!fresh&&store){
   const saved=await store.match(url).catch(()=>null);
   if(saved)return new Uint8Array(await saved.arrayBuffer())
  }
- const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),24000);
- try{
-  const response=await fetch(url,{priority:'high',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal,cache:fresh?'reload':'default'});
-  if(!response.ok)throw Error();
-  const data=new Uint8Array(await response.arrayBuffer());
-  if(store)await store.put(url,new Response(data)).catch(()=>{});
-  return data
- }finally{clearTimeout(timeout)}
+ const data=await download(url,'high',fresh,16000);
+ if(store)await store.put(url,new Response(data)).catch(()=>{});
+ return data
 }
 let first=book(packed).catch(()=>null);
 async function openBook(key){
@@ -114,16 +132,18 @@ async function openTicket(raw){
     catch{await store.delete(url).catch(()=>{})}
   }
   for(let n=0;n<2;n++){
-   const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),n?25000:14000);
    try{
-    const response=await fetch(url,{priority:id==='coreZip'||id==='core'?'high':'auto',signal:ctrl.signal,redirect:'error',cache:n?'reload':'default',referrerPolicy:'no-referrer'});
-    if(!response.ok)throw Error();
-    const data=new Uint8Array(await response.arrayBuffer());
+    const startup=id==='core'||id==='coreZip'||id==='coreAvif';
+    const data=await download(url,startup?'high':'auto',n>0,n?24000:14000,startup&&start.disabled?size=>{
+     const kb=Math.floor(size/65536)*64;
+     if(kb&&start.disabled&&status.dataset.loaded!==String(kb)){
+      status.dataset.loaded=String(kb);status.textContent='正在准备行李 · '+kb+' KB'
+     }
+    }:null);
     const bytes=await decode(key,id,data);
     if(store)await store.put(url,new Response(data)).catch(()=>{});
     return bytes
    }catch(e){if(n||!navigator.onLine)throw e}
-   finally{clearTimeout(timeout)}
   }
  }
  function load(id){
@@ -155,7 +175,8 @@ async function openTicket(raw){
  async function saveOffline(btn){
   if(saving)return;
   saving=true;
-  const entries=Object.entries(files).filter(([id])=>id!=='coreZip');
+  const entries=Object.entries(files).filter(([id])=>id!=='coreZip'&&id!=='coreAvif');
+  const total=entries.length+1;
   function report(text){result=text;btn.textContent=text}
   try{
    const store=await cache;
@@ -170,7 +191,7 @@ async function openTicket(raw){
      const [id,path]=entries.shift();
      await load(id);
      if(!await store.match(new URL(path,location.href).href))throw Error();
-     report('保存中 '+(++done)+' / '+Object.keys(files).length)
+     report('保存中 '+(++done)+' / '+total)
     }
    }
    const results=await Promise.allSettled([worker(),worker()]);
@@ -181,22 +202,31 @@ async function openTicket(raw){
  }
  async function enter(){
   start.disabled=true;caption.textContent='开始旅行';start.onclick=null;
-  status.textContent='正在准备行李…';
+  status.textContent='正在准备行李…';delete status.dataset.loaded;
   try{
    // Old browsers and already-saved trips continue to use the original bundle.
    let core;
    const store=await cache;
    const cached=await store?.match(new URL(files.core,location.href).href).catch(()=>null);
    if(!cached&&typeof DecompressionStream==='function'){
-    try{
-     const compressed=await load('coreZip');
-     const stream=new Response(compressed).body.pipeThrough(new DecompressionStream('gzip'));
-     core=read(await new Response(stream).arrayBuffer())
-    }catch{}
+    const webp=await store?.match(new URL(files.coreZip,location.href).href).catch(()=>null);
+    const choices=webp?['coreZip']:['coreAvif','coreZip'];
+    for(const id of choices){
+     try{
+      if(id==='coreAvif'){
+       const check=new Image();check.src='data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAANZtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAAA+gABAAAAAAAAACEAAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABhdjAxAAAAAA5waXRtAAAAAAABAAAAVmlwcnAAAAA4aXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAABZpcG1hAAAAAAAAAAEAAQOBAgMAAAApbWRhdBIACgc4ADaQENBpMhQZQmMEwAA0AACQQMkcYUZZZrEQ1A==';await check.decode()
+      }
+      const compressed=await load(id);
+      const stream=new Response(compressed).body.pipeThrough(new DecompressionStream('gzip'));
+      const bundle=read(await new Response(stream).arrayBuffer());
+      if(id==='coreAvif')await Promise.all(Object.entries(bundle).map(([name,src])=>{const img=el(name);img.src=src;return img.decode()}));
+      core=bundle;break
+     }catch{}
+    }
    }
    core??=read(await load('core'));
    await Promise.all(Object.entries(core).map(async ([id,src])=>{
-    const img=el(id);img.src=src;await img.decode();
+    const img=el(id);if(img.getAttribute('src')!==src){img.src=src;await img.decode()}
     if(['original','fashion','departureDress','tailored','mono','couture','weekend'].includes(id)){
      const proxy=document.createElement('canvas');proxy.width=proxy.height=1254;
      const ctx=proxy.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,1254,1254);
