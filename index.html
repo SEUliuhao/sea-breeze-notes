@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#127fb8"><meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'none'; script-src 'sha256-rcvw7q2f7mGCDtuWgvC6WNP48IoypQnRCOgXP4N9m1A=' 'sha256-Ise77mpL3rRTEEu3XPBqRE+NKd4iYqbK2wOjuzuF0nY='; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data: https://music.163.com https://*.music.126.net https://*.music.163.com https://*.music.127.net; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'none'; script-src 'sha256-3HvpY5V0qLRMjYmeQwj0kkTziwOyDqaByVtzVM2lTXg=' 'sha256-Ise77mpL3rRTEEu3XPBqRE+NKd4iYqbK2wOjuzuF0nY='; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data: https://music.163.com https://*.music.126.net https://*.music.163.com https://*.music.127.net; form-action 'none'; base-uri 'none'">
 <title>那场没来得及的旅行</title><link rel="icon" href="data:,">
 <style id="landing">
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,"PingFang SC",sans-serif;color:#fff;background:#168dbd}
@@ -47,34 +47,48 @@ h1{margin-bottom:18vh}
  @media(max-height:540px){h1{margin-bottom:12dvh}.flight{display:none}}
 }
 @media(orientation:landscape){.bay{display:none}}
-/* A single native password field handles keyboard input, paste and autofill. */
-#unlock{width:min(320px,100%);max-width:none;padding:18px 18px 20px;position:relative;border-radius:19px;
- background:linear-gradient(125deg,#fffef8,#fff0d5);box-shadow:inset 0 0 0 4px #fffbef,0 3px #e8b77f,0 13px 32px #062f5366}
-#unlock #status{margin:0 auto 12px;color:#145666;letter-spacing:.12em;line-height:1.4;font-weight:750}
-#unlock #status:before,#unlock #status:after{content:"✦";color:#b86a31;font-size:12px;margin:0 9px}
-.pinSlots{position:relative;display:flex;justify-content:center;gap:11px;margin:auto;width:max-content}
-.pinSlots i{display:grid;place-items:center;width:clamp(42px,12vw,50px);height:50px;
- background:#fffdf6;border:1px solid #eac79b;box-shadow:inset 0 2px 3px #b6652819,0 2px white;border-radius:12px}
-.pinSlots i:before{content:"";width:13px;height:3px;border-radius:8px;background:#d5af82}
-.pinSlots i.filled{background:#e4f3ec;border-color:#78b6a8}
-.pinSlots i.filled:before{background:#106560;width:12px;height:12px}
-.pinSlots:focus-within i.active{outline:2px solid #167e82;outline-offset:1px}
+:root{
+ --drop-pink:radial-gradient(ellipse 5% 6% at 13% 12%,#fffc,transparent),
+  radial-gradient(ellipse 69% 42% at 48% -4%,#ffffffbd,transparent 95%),
+  radial-gradient(ellipse 64% 22% at 50% 104%,#ffd19cd6,transparent),
+  linear-gradient(174deg,#ffb39df7 0%,#ff7c81f5 39%,#ed5069f5 76%,#ff8589f7);
+ --drop-rim:inset 0 1px 2px #fff9,inset 0 -3px 6px #ba284d40,inset 0 -1px 1px #fff1c378,
+   0 5px 15px #bb305343,0 2px 3px #61173e29;
+ --pearl:linear-gradient(158deg,#ffffffed 3%,#fffbf2c7 45%,#d8f7faad);
+ --pearl-rim:inset 0 1px 1px #fffd,inset 0 -3px 6px #638da622,0 5px 16px #0a456632;
+ --lagoon:linear-gradient(156deg,#77d8da99,#1e79949c 46%,#195378aa)
+}
+/* The native field handles paste and input. The four bubbles only show length. */
+#unlock{width:min(314px,100%);max-width:none;padding:20px 21px 21px;position:relative;
+ border-radius:32px;border:1px solid #ecffff92;
+ background:radial-gradient(ellipse at 5% -10%,#edfff977,transparent 50%),
+  linear-gradient(145deg,#c9fffa4d,#a5eeff1c 53%,#7bc4ed47),#044c7226;
+ box-shadow:inset 0 1px 1px #fff8,inset 0 -1px 2px #a4efff70,0 12px 30px #03295738;
+ -webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15)}
+#unlock #status{margin:0 auto 14px;color:white;letter-spacing:.13em;line-height:1.4;font-weight:700;
+ text-shadow:0 1px 4px #003352a6,0 1px 12px #014769b3}
+#unlock #status:before,#unlock #status:after{content:"✦";color:#fff4c5;font-size:12px;margin:0 9px}
+.pinSlots{position:relative;display:flex;justify-content:center;gap:14px;margin:0 auto 19px;width:max-content}
+.pinSlots i{display:grid;place-items:center;width:clamp(40px,11vw,45px);aspect-ratio:1;border-radius:50%;
+ border:1px solid #fff9;background:radial-gradient(ellipse 37% 23% at 33% 13%,#fffc,transparent),
+ radial-gradient(ellipse 75% 48% at 55% 98%,#cafbffad,transparent),linear-gradient(145deg,#f5ffff52,#02538b32);
+ box-shadow:inset 1px 2px 6px #13527f21,inset -1px -1px 5px #e2ffff65,0 4px 8px #04376524}
+.pinSlots i:before{content:"";width:5px;height:5px;border-radius:50%;background:#ffffffa1}
+.pinSlots i.filled{background:var(--pearl)}
+.pinSlots i.filled:before{background:#107080;width:11px;height:11px}
+.pinSlots:focus-within i.active{outline:2px solid #ffefae;outline-offset:3px}
 #unlock #ticketKey{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:text}
-#unlock .tear{display:block;position:relative;margin:17px -18px 14px;height:1px;
- background:repeating-linear-gradient(to right,#ddb989 0 5px,transparent 5px 10px)}
-#unlock .tear:before,#unlock .tear:after{content:"";position:absolute;width:9px;height:16px;top:-8px;
- background:#096489;border-radius:0 12px 12px 0;box-shadow:1px 0 #fff}
-#unlock .tear:before{left:-1px}#unlock .tear:after{right:-1px;rotate:180deg}
-#unlock button{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 17px 0 7px;
- border-radius:13px;border:1px solid #ffe3c2;letter-spacing:.13em;font-weight:800;font-size:17px;
- color:#fffefa;background:linear-gradient(115deg,#e65950,#ea6357 63%,#da414b);text-shadow:0 1px 1px #94272580;
- box-shadow:inset 0 2px #fff4,0 3px #ab3646,0 6px 11px #ae42423b;touch-action:manipulation}
-#unlock button svg:first-child{border-radius:50%;background:#fff2ce;color:#d34b49;padding:6px;width:34px;height:34px;box-shadow:0 2px 2px #98313666}
-#unlock button svg:last-child{width:20px;height:20px}
-#unlock button:enabled:active{transform:translateY(2px);box-shadow:0 1px #ab3646}
-#unlock button:focus-visible{outline:3px solid #167e82;outline-offset:3px}
-@media(max-height:690px){#unlock{padding-block:12px 15px}#unlock .tear{margin-block:11px}.pinSlots i{height:44px}#unlock button{min-height:44px}}
-@media(max-height:430px){#unlock #status{margin-bottom:6px}#unlock .tear{margin-block:8px}#unlock{padding-block:10px 12px}}
+#unlock button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:51px;padding:0 15px;
+ border-radius:100px;border:1px solid #ffefdcbb;letter-spacing:.12em;font-weight:750;font-size:17px;
+ color:white;background:var(--drop-pink);text-shadow:0 1px 3px #9c263ab3;
+ box-shadow:var(--drop-rim);touch-action:manipulation;transition:scale .16s ease-out,filter .16s}
+#unlock button svg{order:1;width:21px;height:21px;filter:drop-shadow(0 1px 1px #a92e445c)}
+#unlock button:enabled:active{transform:none;scale:.964;filter:saturate(1.15)}
+#unlock button:focus-visible{outline:3px solid #ffeaa2;outline-offset:3px}
+@media(orientation:landscape){#unlock{background-color:#003f677a}}
+@media(max-height:690px){#unlock{padding-block:14px 16px}.pinSlots{margin-bottom:14px}#unlock button{min-height:45px}}
+@media(max-height:430px){#unlock #status{margin-bottom:8px}#unlock{padding-block:10px 12px}}
+@media(prefers-reduced-motion:reduce){#unlock button{transition:none}}
 </style></head><body>
 <main id="gate">
 <svg class="sky" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#307da5" d="M0 153 Q70 89 135 136T260 146L321 157L0 165ZM800 121 Q712 82 652 137L540 159H800Z"/>
@@ -106,8 +120,8 @@ h1{margin-bottom:18vh}
 <svg class="flight" viewBox="0 0 250 62" fill="#fff8ce" aria-hidden="true"><path fill="none" stroke="#fff7db" stroke-width="2" stroke-dasharray="3 6" d="M10 59Q54 2 112 33T154 11Q145 43 211 27"/><path d="M213 18l28-10-10 26-6-10-10 3 5-6z"/></svg>
 <h1>那场没来得及的<br><em>旅行</em></h1>
 <form id="unlock"><p id="status" role="status">正在准备登机牌…</p>
-<label class="pinSlots"><input type="password" id="ticketKey" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" aria-label="四位旅行密码" required><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></label><span class="tear" aria-hidden="true"></span>
-<button type="submit" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 10 21 3a.8.8 0 0 1 1 1L15 22l-4-8 7-7-9 6Z"/></svg>打开登机牌<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></form>
+<label class="pinSlots"><input type="password" id="ticketKey" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" aria-label="四位旅行密码" required><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></label>
+<button type="submit" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 10 21 3a.8.8 0 0 1 1 1L15 22l-4-8 7-7-9 6Z"/></svg>打开登机牌</button></form>
 <noscript>请用开启了 JavaScript 的浏览器打开。</noscript>
 </article></main><script>(()=>{
 'use strict';
@@ -118,7 +132,7 @@ const read=buf=>JSON.parse(new TextDecoder().decode(buf));
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 const cacheName='voyage-art:'+new URL('./',location.href).href;
 const cache=window.caches?caches.open(cacheName).catch(()=>null):Promise.resolve(null);
-const sources={"page":"p-0d16426d47096825c372d549.bin","pageZip":"p-0ab7b3bc776a534120e4e6c5.bin"};
+const sources={"page":"p-b34fd98dd4d441b0e1102aa8.bin","pageZip":"p-2023d0de3f917df8d2b0d59f.bin"};
 const packed=typeof DecompressionStream==='function'?'pageZip':'page';
 // A slow but active transfer should not restart from byte zero.
 async function download(url,priority,fresh,idle,progress){
