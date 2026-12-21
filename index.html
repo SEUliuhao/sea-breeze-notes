@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#127fb8"><meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'none'; script-src 'sha256-3HvpY5V0qLRMjYmeQwj0kkTziwOyDqaByVtzVM2lTXg=' 'sha256-Ise77mpL3rRTEEu3XPBqRE+NKd4iYqbK2wOjuzuF0nY='; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data: https://music.163.com https://*.music.126.net https://*.music.163.com https://*.music.127.net; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'none'; script-src 'sha256-rRqqV9CkCiAP1TKm4HGR1hImV/aWtPQ/m1UE0ZPmwoI=' 'sha256-iFk8TXp8KyS+RneLPPlNwNcQYVivSAhSRK//omvn6Bo=' 'sha256-Ise77mpL3rRTEEu3XPBqRE+NKd4iYqbK2wOjuzuF0nY='; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data: https://music.163.com https://*.music.126.net https://*.music.163.com https://*.music.127.net; form-action 'none'; base-uri 'none'">
 <title>那场没来得及的旅行</title><link rel="icon" href="data:,">
 <style id="landing">
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,"PingFang SC",sans-serif;color:#fff;background:#168dbd}
@@ -89,6 +89,10 @@ h1{margin-bottom:18vh}
 @media(max-height:690px){#unlock{padding-block:14px 16px}.pinSlots{margin-bottom:14px}#unlock button{min-height:45px}}
 @media(max-height:430px){#unlock #status{margin-bottom:8px}#unlock{padding-block:10px 12px}}
 @media(prefers-reduced-motion:reduce){#unlock button{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+ #unlock button:enabled{transition:scale .39s cubic-bezier(.18,1.85,.32,1),filter .16s}
+ #unlock button:enabled:active{scale:.95 .90;transition-duration:70ms}
+}
 </style></head><body>
 <main id="gate">
 <svg class="sky" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#307da5" d="M0 153 Q70 89 135 136T260 146L321 157L0 165ZM800 121 Q712 82 652 137L540 159H800Z"/>
@@ -132,7 +136,7 @@ const read=buf=>JSON.parse(new TextDecoder().decode(buf));
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 const cacheName='voyage-art:'+new URL('./',location.href).href;
 const cache=window.caches?caches.open(cacheName).catch(()=>null):Promise.resolve(null);
-const sources={"page":"p-b34fd98dd4d441b0e1102aa8.bin","pageZip":"p-2023d0de3f917df8d2b0d59f.bin"};
+const sources={"page":"p-85672a3eb663304935910351.bin","pageZip":"p-9c948fff2398e97831999315.bin"};
 const packed=typeof DecompressionStream==='function'?'pageZip':'page';
 // A slow but active transfer should not restart from byte zero.
 async function download(url,priority,fresh,idle,progress){
@@ -170,16 +174,29 @@ async function book(id,fresh=false){
 let first=book(packed).catch(()=>null);
 async function openBook(key){
  const prefetched=await first;first=null;
- for(const id of packed==='pageZip'?['pageZip','page']:['page']){
+ const formats=packed==='pageZip'?['pageZip','page']:['page'];
+ async function unpackProgram(id,data){
+  const bin=await decode(key,id,data);
+  if(id==='page')return read(bin);
+  const stream=new Response(bin).body.pipeThrough(new DecompressionStream('gzip'));
+  return read(await new Response(stream).arrayBuffer())
+ }
+ for(const id of formats){
   for(let attempt=0;attempt<2;attempt++){
    try{
     const data=id===packed&&!attempt&&prefetched?prefetched:await book(id,!!attempt);
-    const bin=await decode(key,id,data);
-    if(id==='page')return read(bin);
-    const stream=new Response(bin).body.pipeThrough(new DecompressionStream('gzip'));
-    return read(await new Response(stream).arrayBuffer())
+    return await unpackProgram(id,data)
    }catch{if(!navigator.onLine||id==='pageZip')break}
   }
+ }
+ // On the first visit after upgrading, the preceding worker can still serve
+ // a new document before its program arrives. Use only the saved prior build.
+ const previous={"page":"p-b34fd98dd4d441b0e1102aa8.bin","pageZip":"p-2023d0de3f917df8d2b0d59f.bin"},store=await cache;
+ if(store)for(const id of formats){
+  try{
+   const saved=await store.match(new URL(previous[id],location.href).href);
+   if(saved)return await unpackProgram(id,new Uint8Array(await saved.arrayBuffer()))
+  }catch{}
  }
  throw Error()
 }
@@ -212,7 +229,7 @@ async function openTicket(raw){
   key=await crypto.subtle.importKey('raw',await decode(derived,'pass',envelope.subarray(16)),'AES-GCM',false,['decrypt']);
  }catch{return ask('密码不对，再试一次吧')}
  notice.textContent='正在展开小岛地图…';
- try{game=await openBook(key)}catch{return ask('网络有点慢，请重新输入密码试试')}
+ try{game=await openBook(key)}catch{return ask(navigator.onLine?'网络不稳定，请重新加载':'离线文件不完整，请联网更新')}
  const {body,css,script,files,title}=game;
  document.title=title;
  const styles=document.createElement('style');styles.textContent=css;document.head.append(styles);
@@ -258,7 +275,7 @@ async function openTicket(raw){
  const mobile=matchMedia('(pointer:coarse), (max-width:760px)').matches;
  const offline='serviceWorker' in navigator&&location.pathname.endsWith('/');
  let installed;
- const install=()=>installed??=offline?navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).catch(()=>null):Promise.resolve(null);
+ const install=()=>installed??=offline?navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).catch(()=>{installed=null;return null}):Promise.resolve(null);
  // Prefer an existing full sheet; a saved trip never needs the derived panels.
  if(mobile)window.voyagePanel=async(file,tile)=>{
   const id='panel_'+file+'_'+tile;
@@ -277,12 +294,18 @@ async function openTicket(raw){
  narrow.addEventListener?.('change',()=>sharpen().catch(()=>{}));
  const constrained=navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||'');
  let saving=false,result='保存离线版';
- async function saveOffline(btn){
+ async function saveOffline(){
   if(saving)return;
   saving=true;
   const entries=Object.entries(files).filter(([id])=>!id.startsWith('panel_')&&id!=='coreZip'&&id!=='coreAvif');
   const total=entries.length+1;
-  function report(text){result=text;btn.textContent=text}
+  // Help may have closed and reopened while a download was in progress.
+  function report(text){
+   result=text;
+   const current=el('saveOffline');
+   if(current){current.textContent=result;current.disabled=saving}
+  }
+  report('正在准备离线版…');
   try{
    const store=await cache;
    if(!store||!await install())throw Error();
@@ -303,7 +326,7 @@ async function openTicket(raw){
    if(results.some(r=>r.status==='rejected'))throw Error();
    report('已保存 · 可离线重玩')
   }catch{report('未保存完整 · 重试')}
-  finally{saving=false}
+  finally{saving=false;report(result)}
  }
  async function enter(){
   start.disabled=true;caption.textContent='开始旅行';start.onclick=null;
@@ -345,7 +368,7 @@ async function openTicket(raw){
  if(offline)el('guide').addEventListener('click',()=>{
   if(!el('homeAgain'))return;
   const b=document.createElement('button');b.className='link';b.id='saveOffline';b.textContent=result;
-  b.onclick=()=>saveOffline(b);el('homeAgain').after(b)
+  b.disabled=saving;b.onclick=saveOffline;el('homeAgain').after(b)
  });
 
    if(start.disabled)throw Error();
