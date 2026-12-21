@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#127fb8"><meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'none'; script-src 'sha256-rRqqV9CkCiAP1TKm4HGR1hImV/aWtPQ/m1UE0ZPmwoI=' 'sha256-iFk8TXp8KyS+RneLPPlNwNcQYVivSAhSRK//omvn6Bo=' 'sha256-Ise77mpL3rRTEEu3XPBqRE+NKd4iYqbK2wOjuzuF0nY='; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data: https://music.163.com https://*.music.126.net https://*.music.163.com https://*.music.127.net; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'none'; script-src 'sha256-Xxt8v8GO7PuvkZAqJ1NnxCKL+fXXbB7887xnC2OAXIE=' 'sha256-22Zeit0yUD+q9XKgKQvCnncwiiSIY6wY4s/WxovDES8=' 'sha256-Ise77mpL3rRTEEu3XPBqRE+NKd4iYqbK2wOjuzuF0nY='; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data: https://music.163.com https://*.music.126.net https://*.music.163.com https://*.music.127.net; form-action 'none'; base-uri 'none'">
 <title>那场没来得及的旅行</title><link rel="icon" href="data:,">
 <style id="landing">
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,"PingFang SC",sans-serif;color:#fff;background:#168dbd}
@@ -136,7 +136,7 @@ const read=buf=>JSON.parse(new TextDecoder().decode(buf));
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 const cacheName='voyage-art:'+new URL('./',location.href).href;
 const cache=window.caches?caches.open(cacheName).catch(()=>null):Promise.resolve(null);
-const sources={"page":"p-85672a3eb663304935910351.bin","pageZip":"p-9c948fff2398e97831999315.bin"};
+const sources={"page":"p-981347b053eaf848035785bb.bin","pageZip":"p-3303f48f67b7eb3e6b5385e9.bin"};
 const packed=typeof DecompressionStream==='function'?'pageZip':'page';
 // A slow but active transfer should not restart from byte zero.
 async function download(url,priority,fresh,idle,progress){
