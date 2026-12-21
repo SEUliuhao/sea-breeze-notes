@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#127fb8"><meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'none'; script-src 'sha256-4tjcNyCh13P9RweJ2JzxbvgKrqI8DDJH/XHgPYz/Fs4=' 'sha256-Ise77mpL3rRTEEu3XPBqRE+NKd4iYqbK2wOjuzuF0nY='; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data: https://music.163.com https://*.music.126.net https://*.music.163.com https://*.music.127.net; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'none'; script-src 'sha256-rcvw7q2f7mGCDtuWgvC6WNP48IoypQnRCOgXP4N9m1A=' 'sha256-Ise77mpL3rRTEEu3XPBqRE+NKd4iYqbK2wOjuzuF0nY='; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data: https://music.163.com https://*.music.126.net https://*.music.163.com https://*.music.127.net; form-action 'none'; base-uri 'none'">
 <title>那场没来得及的旅行</title><link rel="icon" href="data:,">
 <style id="landing">
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,"PingFang SC",sans-serif;color:#fff;background:#168dbd}
@@ -47,6 +47,34 @@ h1{margin-bottom:18vh}
  @media(max-height:540px){h1{margin-bottom:12dvh}.flight{display:none}}
 }
 @media(orientation:landscape){.bay{display:none}}
+/* A single native password field handles keyboard input, paste and autofill. */
+#unlock{width:min(320px,100%);max-width:none;padding:18px 18px 20px;position:relative;border-radius:19px;
+ background:linear-gradient(125deg,#fffef8,#fff0d5);box-shadow:inset 0 0 0 4px #fffbef,0 3px #e8b77f,0 13px 32px #062f5366}
+#unlock #status{margin:0 auto 12px;color:#145666;letter-spacing:.12em;line-height:1.4;font-weight:750}
+#unlock #status:before,#unlock #status:after{content:"✦";color:#b86a31;font-size:12px;margin:0 9px}
+.pinSlots{position:relative;display:flex;justify-content:center;gap:11px;margin:auto;width:max-content}
+.pinSlots i{display:grid;place-items:center;width:clamp(42px,12vw,50px);height:50px;
+ background:#fffdf6;border:1px solid #eac79b;box-shadow:inset 0 2px 3px #b6652819,0 2px white;border-radius:12px}
+.pinSlots i:before{content:"";width:13px;height:3px;border-radius:8px;background:#d5af82}
+.pinSlots i.filled{background:#e4f3ec;border-color:#78b6a8}
+.pinSlots i.filled:before{background:#106560;width:12px;height:12px}
+.pinSlots:focus-within i.active{outline:2px solid #167e82;outline-offset:1px}
+#unlock #ticketKey{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:text}
+#unlock .tear{display:block;position:relative;margin:17px -18px 14px;height:1px;
+ background:repeating-linear-gradient(to right,#ddb989 0 5px,transparent 5px 10px)}
+#unlock .tear:before,#unlock .tear:after{content:"";position:absolute;width:9px;height:16px;top:-8px;
+ background:#096489;border-radius:0 12px 12px 0;box-shadow:1px 0 #fff}
+#unlock .tear:before{left:-1px}#unlock .tear:after{right:-1px;rotate:180deg}
+#unlock button{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 17px 0 7px;
+ border-radius:13px;border:1px solid #ffe3c2;letter-spacing:.13em;font-weight:800;font-size:17px;
+ color:#fffefa;background:linear-gradient(115deg,#e65950,#ea6357 63%,#da414b);text-shadow:0 1px 1px #94272580;
+ box-shadow:inset 0 2px #fff4,0 3px #ab3646,0 6px 11px #ae42423b;touch-action:manipulation}
+#unlock button svg:first-child{border-radius:50%;background:#fff2ce;color:#d34b49;padding:6px;width:34px;height:34px;box-shadow:0 2px 2px #98313666}
+#unlock button svg:last-child{width:20px;height:20px}
+#unlock button:enabled:active{transform:translateY(2px);box-shadow:0 1px #ab3646}
+#unlock button:focus-visible{outline:3px solid #167e82;outline-offset:3px}
+@media(max-height:690px){#unlock{padding-block:12px 15px}#unlock .tear{margin-block:11px}.pinSlots i{height:44px}#unlock button{min-height:44px}}
+@media(max-height:430px){#unlock #status{margin-bottom:6px}#unlock .tear{margin-block:8px}#unlock{padding-block:10px 12px}}
 </style></head><body>
 <main id="gate">
 <svg class="sky" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#307da5" d="M0 153 Q70 89 135 136T260 146L321 157L0 165ZM800 121 Q712 82 652 137L540 159H800Z"/>
@@ -78,8 +106,8 @@ h1{margin-bottom:18vh}
 <svg class="flight" viewBox="0 0 250 62" fill="#fff8ce" aria-hidden="true"><path fill="none" stroke="#fff7db" stroke-width="2" stroke-dasharray="3 6" d="M10 59Q54 2 112 33T154 11Q145 43 211 27"/><path d="M213 18l28-10-10 26-6-10-10 3 5-6z"/></svg>
 <h1>那场没来得及的<br><em>旅行</em></h1>
 <form id="unlock"><p id="status" role="status">正在准备登机牌…</p>
-<input type="password" id="ticketKey" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" aria-label="四位旅行密码" placeholder="· · · ·" required>
-<button type="submit" disabled>打开登机牌　✈</button></form>
+<label class="pinSlots"><input type="password" id="ticketKey" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" aria-label="四位旅行密码" required><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></label><span class="tear" aria-hidden="true"></span>
+<button type="submit" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 10 21 3a.8.8 0 0 1 1 1L15 22l-4-8 7-7-9 6Z"/></svg>打开登机牌<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></form>
 <noscript>请用开启了 JavaScript 的浏览器打开。</noscript>
 </article></main><script>(()=>{
 'use strict';
@@ -90,7 +118,7 @@ const read=buf=>JSON.parse(new TextDecoder().decode(buf));
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 const cacheName='voyage-art:'+new URL('./',location.href).href;
 const cache=window.caches?caches.open(cacheName).catch(()=>null):Promise.resolve(null);
-const sources={"page":"p-1734bff2559f3bc9587fed40.bin","pageZip":"p-8c7b2e642b0ba85bc45d4506.bin"};
+const sources={"page":"p-0d16426d47096825c372d549.bin","pageZip":"p-0ab7b3bc776a534120e4e6c5.bin"};
 const packed=typeof DecompressionStream==='function'?'pageZip':'page';
 // A slow but active transfer should not restart from byte zero.
 async function download(url,priority,fresh,idle,progress){
@@ -141,13 +169,25 @@ async function openBook(key){
  }
  throw Error()
 }
+// Never copy the password into the decorative slots.
+const slots=form.querySelectorAll('.pinSlots i');
+function paintSlots(){
+ const n=input.value.length;
+ slots.forEach((slot,i)=>{
+  slot.classList.toggle('filled',i<n);
+  slot.classList.toggle('active',i===Math.min(n,slots.length-1))
+ })
+}
+input.addEventListener('input',paintSlots);
+input.addEventListener('focus',paintSlots);
+paintSlots();
 function ask(text){
  notice.textContent=text;button.disabled=false;input.disabled=false;input.focus()
 }
 async function openTicket(raw){
  if(button.disabled)return;
  if(!/^\d{4}$/.test(raw))return ask('请输入四位数字');
- input.value='';input.disabled=button.disabled=true;
+ input.value='';paintSlots();input.disabled=button.disabled=true;
  if(!window.crypto?.subtle)return ask('请使用新版浏览器和 HTTPS 网址打开');
  let key,game;
  notice.textContent='正在打开登机牌…';
