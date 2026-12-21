@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#127fb8"><meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'none'; script-src 'sha256-RJrfyOTVsIUNfCgVTHWfZQQASFq2O38f1mHqJiim9LA=' 'sha256-3SxmflUVEIUuGYneQEZZhoKzT2l6GIZk58zilAZDqN0='; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data: https://music.163.com https://*.music.126.net https://*.music.163.com https://*.music.127.net; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'none'; script-src 'sha256-4tjcNyCh13P9RweJ2JzxbvgKrqI8DDJH/XHgPYz/Fs4=' 'sha256-Ise77mpL3rRTEEu3XPBqRE+NKd4iYqbK2wOjuzuF0nY='; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data: https://music.163.com https://*.music.126.net https://*.music.163.com https://*.music.127.net; form-action 'none'; base-uri 'none'">
 <title>那场没来得及的旅行</title><link rel="icon" href="data:,">
 <style id="landing">
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,"PingFang SC",sans-serif;color:#fff;background:#168dbd}
@@ -26,12 +26,54 @@ button{font-weight:700;color:white;cursor:pointer;background:linear-gradient(#ff
 #unlock button:disabled{opacity:.65}
 h1{margin-bottom:18vh}
 @media(max-height:550px){h1{margin-bottom:4vh;font-size:23px}#unlock{padding:8px 19px 12px}#ticketKey{padding:6px}#unlock button{padding:6px}}
+/* Dawn over the bay, drawn inline so the gate makes no additional requests. */
+@media(orientation:portrait){
+ main{background:radial-gradient(ellipse 75% 38% at 54% 48%,#ffddaa 0%,transparent 79%),linear-gradient(#1358a4,#51bae8 32%,#ffc9ab 47%,#fff4bb 48%,#289ece 48%,#097d9b 70%,#07476d)}
+ .sky{display:none}
+ .bay{position:fixed;pointer-events:none;bottom:0;left:0;width:100%;height:71%;display:block}
+ article{margin:auto;padding-block:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-bottom));width:min(92%,420px)}
+ h1{font-size:clamp(29px,9.7vw,44px);letter-spacing:.045em;margin:0 auto 34dvh;line-height:1.23;text-shadow:0 2px 1px #145da08f,0 5px 17px #04377c8c}
+ em{position:relative;font-size:1.65em;border:0;letter-spacing:.15em;padding-left:.22em;color:#fff9de}
+ em:after{content:"";position:absolute;inset:98% -6% auto;height:9px;border-top:4px solid #ffe396;border-radius:50%}
+ .flight{width:min(55%,206px);margin-bottom:0}
+ #unlock{background:linear-gradient(145deg,#fffcf2,#fff3da);border-radius:23px;max-width:308px;padding:18px 22px 23px;position:relative;box-shadow:0 4px #dcb282,0 14px 40px #04335373,inset 0 0 0 3px #fff9,inset 0 0 0 4px #eab88a66}
+ #status{color:#225d63;letter-spacing:.12em;margin:0 auto 12px;padding:0;min-height:22px}
+ #status:before,#status:after{content:"✦";margin:0 9px;color:#bb7845;font-size:12px}
+ #ticketKey{margin-bottom:19px;border-color:#e0b780;background:#fffdfa;box-shadow:inset 0 2px 6px #ba724915}
+ #ticketKey:focus{outline:2px solid #168d90;outline-offset:2px}
+ #unlock button{background:linear-gradient(#ff9b83,#f4726c 44%,#dc505b);text-shadow:0 1px 3px #842638;letter-spacing:.09em;box-shadow:inset 0 2px 1px #fff8,0 3px #ae4252,0 5px 14px #9b52553b;touch-action:manipulation}
+ #unlock button:active{transform:translateY(2px)}
+ @media(max-height:690px){.flight{width:42%}h1{font-size:clamp(26px,5dvh,34px);margin-bottom:29dvh}#unlock{padding-block:14px 18px}}
+ @media(max-height:540px){h1{margin-bottom:12dvh}.flight{display:none}}
+}
+@media(orientation:landscape){.bay{display:none}}
 </style></head><body>
 <main id="gate">
 <svg class="sky" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#307da5" d="M0 153 Q70 89 135 136T260 146L321 157L0 165ZM800 121 Q712 82 652 137L540 159H800Z"/>
 <path fill="#116483" d="M0 123Q62 105 91 157L142 168H0ZM800 117Q755 90 700 143L610 170H800Z"/>
 <g stroke="#fff2cf" stroke-linecap="round" fill="none"><path stroke-width="4" d="M316 163h133m-85 9h101m-144 8h70m-34 9h145m-108 12h64m-155 8h70m-35 18h123m-44 12h105m-183 20h77"/><path stroke-width="3" opacity=".6" d="M20 204h123m456 12h167M60 251h147m375 33h97M53 401h188M602 398h240M234 466h232"/></g>
 <path fill="#fffbec" d="M170 119v82h-39zm7 22v60h33zm-56 64h100l-17 9h-74z"/></svg>
+<svg class="bay" viewBox="0 0 390 600" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#77d8db"/><stop offset=".3" stop-color="#159ec0"/><stop offset="1" stop-color="#06436e"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#fff9c6"/><stop offset="1" stop-color="#ffcf9000"/></radialGradient>
+ <linearGradient id="ridge" x2=".2" y2="1"><stop stop-color="#438b99"/><stop offset="1" stop-color="#176180"/></linearGradient>
+ <path id="glint" d="M0 -6Q.3 0 5 0Q0 .3 0 6Q-.4 0 -5 0Q0 -.4 0 -6" fill="#fff7c5"/>
+</defs>
+<g fill="#fff8e5" opacity=".64"><path d="M0 64q23 -17 43 4 18 -4 24 9l49 2H0ZM390 95q-18 -6 -28 1 -18 -21 -38 1l-27 4h93ZM273 71l40 -4 12 3z"/></g>
+<circle cx="206" cy="144" r="111" fill="url(#light)"/><circle cx="206" cy="144" r="27" fill="#fffbe4"/>
+<path fill="#7fadc1" d="M0 127Q67 106 101 134T175 159H0M390 119Q338 132 307 130T237 161H390"/>
+<path fill="url(#water)" d="M0 160h390v440H0z"/>
+<ellipse cx="206" cy="160" rx="110" ry="136" fill="url(#light)" opacity=".66"/>
+<path fill="url(#ridge)" d="M0 95Q21 87 42 117Q53 109 72 132L99 137 139 158 0 173ZM390 107L368 121 343 126 317 147 290 151 267 162 390 161Z"/>
+<path fill="#105378" d="M390 137Q368 128 348 155L325 161 300 169H390M0 117L12 121 34 140 52 144 75 165 113 173 0 177"/>
+<g transform="translate(62 102)"><path fill="#fff4cf" d="M-4 0h8l4 34h-16z"/><path fill="#cf5554" d="M-5 10H5l1 8H-6ZM-7 -1H7v4H-7ZM-7 -10 0 -16 7 -10Z"/><path fill="#25536f" d="M-5 -10H5v9H-5Z"/><path fill="#ffdc70" d="M-3 -9H3v6H-3Z"/><circle cy="-6" r="15" fill="url(#light)" opacity=".8"/></g>
+<g fill="none" stroke="#32658a" stroke-linecap="round" stroke-width="1.6"><path d="M256 83q7 -3 11 3 2 -8 12 -9M286 66q5 -2 7 2 2 -5 7 -6M241 97q5 -1 7 3 0 -5 6 -6"/></g>
+<g stroke-linecap="round" stroke="#fff4ba" fill="none"><path d="M161 161h88m-114 5h61m6 0h31m-56 5h84m-106 7h69m14 0h12m-71 8h43m-24 9h67m-104 7h43m3 0h17m-35 11h52m-15 10h38m-123 4h43m7 8h44m-73 6h41" stroke-width="2.2" opacity=".85"/>
+<path d="M11 182h44m9 0h40m9 6h38m-152 15h37m42 10h59m133 -36h57m12 8h59m-79 26h39m-91 18h22m40 9h66M6 292h36m296 33h52m-320 196h97m141 -14h58m-218 46h69M0 566h99m184 -15h47" opacity=".5" stroke-width="1.6"/></g>
+<g transform="translate(300 208)" fill="#fffce1"><path d="M0 -42Q-3 -25 -19 -3H0ZM3 -33L16 -5H3Z"/><path d="M-24 0H21L14 6H-17Z" fill="#18557a"/><path d="M-23 0H21" stroke="#fff6c2" stroke-width="2"/></g>
+<g><use href="#glint" x="224" y="171"/><use href="#glint" x="180" y="195"/><use href="#glint" x="115" y="206"/><use href="#glint" x="256" y="219"/><use href="#glint" x="154" y="232"/><use href="#glint" x="367" y="266"/><use href="#glint" x="25" y="363"/><use href="#glint" x="328" y="505"/><use href="#glint" x="105" y="540"/></g>
+</svg>
 <article>
 <svg class="flight" viewBox="0 0 250 62" fill="#fff8ce" aria-hidden="true"><path fill="none" stroke="#fff7db" stroke-width="2" stroke-dasharray="3 6" d="M10 59Q54 2 112 33T154 11Q145 43 211 27"/><path d="M213 18l28-10-10 26-6-10-10 3 5-6z"/></svg>
 <h1>那场没来得及的<br><em>旅行</em></h1>
@@ -48,7 +90,7 @@ const read=buf=>JSON.parse(new TextDecoder().decode(buf));
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 const cacheName='voyage-art:'+new URL('./',location.href).href;
 const cache=window.caches?caches.open(cacheName).catch(()=>null):Promise.resolve(null);
-const sources={"page":"p-060e9f3ced59e3ee9448c120.bin","pageZip":"p-06db94814d66df7bf209b95c.bin"};
+const sources={"page":"p-1734bff2559f3bc9587fed40.bin","pageZip":"p-8c7b2e642b0ba85bc45d4506.bin"};
 const packed=typeof DecompressionStream==='function'?'pageZip':'page';
 // A slow but active transfer should not restart from byte zero.
 async function download(url,priority,fresh,idle,progress){
@@ -134,7 +176,7 @@ async function openTicket(raw){
   for(let n=0;n<2;n++){
    try{
     const startup=id==='core'||id==='coreZip'||id==='coreAvif';
-    const data=await download(url,startup?'high':'auto',n>0,n?24000:14000,startup&&start.disabled?size=>{
+    const data=await download(url,startup||id.startsWith('panel_')?'high':'auto',n>0,n?24000:14000,startup&&start.disabled?size=>{
      const kb=Math.floor(size/65536)*64;
      if(kb&&start.disabled&&status.dataset.loaded!==String(kb)){
       status.dataset.loaded=String(kb);status.textContent='正在准备行李 · '+kb+' KB'
@@ -159,9 +201,18 @@ async function openTicket(raw){
   return urls.get(id)
  }
  window.voyagePicture=urlFor;
+ const mobile=matchMedia('(pointer:coarse), (max-width:760px)').matches;
  const offline='serviceWorker' in navigator&&location.pathname.endsWith('/');
  let installed;
  const install=()=>installed??=offline?navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).catch(()=>null):Promise.resolve(null);
+ // Prefer an existing full sheet; a saved trip never needs the derived panels.
+ if(mobile)window.voyagePanel=async(file,tile)=>{
+  const id='panel_'+file+'_'+tile;
+  if(!Object.hasOwn(files,id)||urls.has(file)||pending.has(file))return null;
+  const store=await cache;
+  if(await store?.match(new URL(files[file],location.href).href).catch(()=>null))return null;
+  return id
+ };
  const narrow=matchMedia('(max-aspect-ratio:1/1)');
  async function sharpen(){
   const portrait=narrow.matches,art=await urlFor(portrait?'tall':'wide'),img=new Image();
@@ -175,7 +226,7 @@ async function openTicket(raw){
  async function saveOffline(btn){
   if(saving)return;
   saving=true;
-  const entries=Object.entries(files).filter(([id])=>id!=='coreZip'&&id!=='coreAvif');
+  const entries=Object.entries(files).filter(([id])=>!id.startsWith('panel_')&&id!=='coreZip'&&id!=='coreAvif');
   const total=entries.length+1;
   function report(text){result=text;btn.textContent=text}
   try{
@@ -246,10 +297,15 @@ async function openTicket(raw){
    if(start.disabled)throw Error();
    if(offline)install();
    if(!constrained){
-    const order=[...new Set(['island','departure','original','sunny','moon','reference','clues','comicDay',...Object.keys(core)])];
+    const order=mobile?Object.keys(core):[...new Set(['island','departure','original','sunny','moon','reference','clues','comicDay',...Object.keys(core)])];
     async function improve(){
      while(order.length){
       if(document.hidden)await new Promise(resolve=>document.addEventListener('visibilitychange',resolve,{once:true}));
+      // Yield between upgrades. Do not compete with story frames, gameplay or the finale.
+      if(mobile){
+       await new Promise(resolve=>setTimeout(resolve,600));
+       if(document.hidden||el('modal').open||!el('front').hidden)return
+      }
       const id=order.shift();
       try{
        const src=await urlFor(id);
@@ -260,9 +316,21 @@ async function openTicket(raw){
      }
     }
     // Let the first usable frame paint. Keep background downloads out of the critical path.
-    sharpen().catch(()=>{}).finally(()=>{
+    if(mobile){
+     // The cover already contains its portrait and landscape previews.
+     let active=false;
+     async function onMap(){
+      if(active||!order.length||document.hidden||!el('front').hidden||el('modal').open)return;
+      active=true;
+      try{await improve()}finally{active=false}
+     }
+     const observer=new MutationObserver(onMap);
+     for(const id of ['front','modal'])observer.observe(el(id),{attributes:true,attributeFilter:['open','hidden']});
+     document.addEventListener('visibilitychange',onMap);
+     setTimeout(()=>{if(!document.hidden&&!el('front').hidden)sharpen().catch(()=>{})},650)
+    }else sharpen().catch(()=>{}).finally(()=>{
      improve();
-     if(!navigator.connection?.saveData&&navigator.connection?.effectiveType!=='3g')improve()
+     if(navigator.connection?.effectiveType!=='3g')improve()
     })
    }
   }catch{
